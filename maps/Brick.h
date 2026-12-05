@@ -46,7 +46,7 @@ class Brick
         switch (type)
         {
             case Type::EMPTY:
-                cout << "\033[37m □ \033[0m";
+                cout << "\033[97m □ \033[0m";
                 break;
 
             case Type::WALL:
@@ -62,15 +62,15 @@ class Brick
                 break;
 
             case Type::EXIT:
-                cout << "\033[42;30m   \033[0m";
+                cout << "\033[42;97m E \033[0m";
                 break;
 
             case Type::SAFE_ZONE:
-                cout << "\033[43;31m   \033[0m";
+                cout << "\033[43;31m S \033[0m";
                 break;
 
             case Type::RISK_ZONE:
-                cout << "\033[41;32m   \033[0m";
+                cout << "\033[41;32m L \033[0m";
                 break;
         }
     }
