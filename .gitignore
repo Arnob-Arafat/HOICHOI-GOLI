@@ -32,6 +32,7 @@ a.out
 *.ilk
 *.dSYM/
 
+main
 
 # CPH (Competitive Programming Helper)
 .cph/

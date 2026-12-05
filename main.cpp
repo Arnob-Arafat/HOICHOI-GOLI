@@ -2,9 +2,11 @@
 #include <iostream>
 using namespace std;
 
-#include "maps.h"
+#include "maps/maps.h"
 #include "characters/Player.h"
 
+
+// TODO generate decent map
 
 int main()
 {
