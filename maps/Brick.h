@@ -50,27 +50,27 @@ class Brick
                 break;
 
             case Type::WALL:
-                cout << "\033[90m ■ \033[0m";
+                cout << "\033[97m███\033[0m";
                 break;
 
             case Type::TOKEN:
-                cout << "\033[96m ◆ \033[0m";
+                cout << "\033[96m ✦ \033[0m";
                 break;
 
             case Type::START:
-                cout << "\033[43;30m A \033[0m";
+                cout << "🏁 ";
                 break;
 
             case Type::EXIT:
-                cout << "\033[42;30m E \033[0m";
+                cout << "\033[42;30m   \033[0m";
                 break;
 
             case Type::SAFE_ZONE:
-                cout << "\033[43;31m S \033[0m";
+                cout << "\033[43;31m   \033[0m";
                 break;
 
             case Type::RISK_ZONE:
-                cout << "\033[41;32m L \033[0m";
+                cout << "\033[41;32m   \033[0m";
                 break;
         }
     }
