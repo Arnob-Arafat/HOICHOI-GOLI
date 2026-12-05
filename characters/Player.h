@@ -47,6 +47,29 @@ public:
         return true;
     }
 
+
+    // Movement commands
+
+    bool shamne(Maps& m)
+    {
+        return move(m, 0, 1);
+    }
+
+    bool pichone(Maps& m)
+    {
+        return move(m, 0, -1);
+    }
+
+    bool upore(Maps& m)
+    {
+        return move(m, -1, 0);
+    }
+
+    bool niche(Maps& m)
+    {
+        return move(m, 1, 0);
+    }
+
 };
 
 #endif
