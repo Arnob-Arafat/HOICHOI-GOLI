@@ -26,7 +26,7 @@ class Brick
         type = t;
     }
 
-    Type getBrick()
+    Type getBrick() const
     {
         return type;
     }
@@ -36,17 +36,17 @@ class Brick
         type = t;
     }
 
-    bool HasCollision()
+    bool HasCollision() const
     {
         return (type != Type::EMPTY);
     }
 
-    void getSymbol() const
+    void printBrick() const
     {
         switch (type)
         {
             case Type::EMPTY:
-                cout << "\033[97m □ \033[0m";
+                cout << "\033[97m . \033[0m";
                 break;
 
             case Type::WALL:
