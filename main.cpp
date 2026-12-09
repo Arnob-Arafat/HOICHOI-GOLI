@@ -75,12 +75,48 @@ Position buildLevel1(Maps& m)
     m.insert(Type::EXIT, 9, 10);
     return {1, 1};
 }
+// LEVEL 2: THE Kolomeshwar Goli
+Position buildLevel2(Maps& m)
+{
+    baseMap(m);
+
+    int walls[][2] =
+    {
+        {1,5},
+        {2,2}, {2,3}, {2,5}, {2,7}, {2,8}, {2,10},
+        {3,3},
+        {4,2}, {4,3}, {4,4}, {4,5}, {4,6}, {4,8}, {4,9},
+        {6,2}, {6,4}, {6,5}, {6,6}, {6,8}, {6,10},
+        {7,2}, {7,6},
+        {8,2}, {8,4}, {8,5}, {8,7}, {8,9},
+        {9,4},
+        {10,2}, {10,3}
+    };
+    int tokens[][2] =
+    {
+        {1,8}, {3,2}, {3,9}, {5,1}, {7,3}, {7,10}, {9,1}, {10,9}
+    };
+    int safe[][2]   = { {5,8} };
+    int risk[][2]   = { {9,7} };
+    int enemy2[][2] = { {3,6}, {5,4}, {9,5} };
+
+    place(m, Type::WALL, walls);
+    place(m, Type::TOKEN, tokens);
+    place(m, Type::SAFE_ZONE, safe);
+    place(m, Type::RISK_ZONE, risk);
+    place(m, Type::ENEMY_2ND, enemy2);
+
+    m.insert(Type::START, 1, 1);
+    m.insert(Type::EXIT, 9, 10);
+    return {1, 1};
+}
 
 Position buildLevel(Maps& m, int level)
 {
     switch (level)
     {
-        default: return buildLevel1(m);
+        case 0:  return buildLevel1(m);
+        default: return buildLevel2(m);
     }
 }
 
@@ -90,13 +126,13 @@ int main()
     SetConsoleOutputCP(CP_UTF8);
 #endif
 
-    const int LEVEL_COUNT = 1;
+   const int LEVEL_COUNT = 2;
 
     string levelNames[LEVEL_COUNT] =
     {
-        "The Mechar Chipa"
+        " Mechar Chipa",
+        " Kolomeshwar Goli"
     };
-
     for (int level = 0; level < LEVEL_COUNT; level++)
     {
         Maps gameMap(MAP_SIZE);
