@@ -13,6 +13,9 @@ enum class Type
     EXIT,
     SAFE_ZONE,
     RISK_ZONE,
+    ENEMY_2ND,
+    ENEMY_3RD,
+    ENEMY_4TH,
 };
 
 class Brick
@@ -71,6 +74,17 @@ class Brick
 
             case Type::RISK_ZONE:
                 cout << "\033[41;32m L \033[0m";
+                break;
+                 case Type::ENEMY_2ND:
+                cout << "\033[91m 2 \033[0m";
+                break;
+
+            case Type::ENEMY_3RD:
+                cout << "\033[95m 3 \033[0m";
+                break;
+
+            case Type::ENEMY_4TH:
+                cout << "\033[93m 4 \033[0m";
                 break;
         }
     }
