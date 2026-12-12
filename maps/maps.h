@@ -57,7 +57,21 @@ class Maps
     {
         return map[x][y].getBrick();
     }
+int countTokens() const
+{
+    int count = 0;
 
+    for (const auto& row : map)
+    {
+        for (const auto& brick : row)
+        {
+            if (brick.getBrick() == Type::TOKEN)
+                count++;
+        }
+    }
+
+    return count;
+}
     void print(int playerX, int playerY) const
     {
         for (int i = 0; i < map.size(); i++)
