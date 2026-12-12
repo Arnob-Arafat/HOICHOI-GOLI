@@ -1,7 +1,7 @@
 #ifndef BRICK_H
 #define BRICK_H
 
-#include <iostream>
+#include <string>
 using namespace std;
 
 enum class Type
@@ -17,63 +17,53 @@ enum class Type
 
 class Brick
 {
-    private:
+private:
     Type type;
 
-    public:
-    Brick(Type t)
-    {
-        type = t;
-    }
+public:
+    explicit Brick(Type t = Type::EMPTY) : type(t) {}
 
-    Type getBrick() const
-    {
-        return type;
-    }
+    Type getBrick() const { return type; }
+    void setBrick(Type t) { type = t; }
+    bool HasCollision() const { return type != Type::EMPTY; }
 
-    void setBrick(Type t)
+    // Every cell is exactly 3 columns wide.
+    // (x, y) is only used to draw the checkerboard floor.
+    string render(int x, int y) const
     {
-        type = t;
-    }
+        const char* RESET = "\033[0m";
+        const bool dark = (x + y) % 2 == 0;
+        const string floorBg = dark ? "\033[48;5;235m" : "\033[48;5;236m";
 
-    bool HasCollision() const
-    {
-        return (type != Type::EMPTY);
-    }
-
-    void printBrick() const
-    {
         switch (type)
         {
             case Type::EMPTY:
-                cout << "\033[97m . \033[0m";
-                break;
+                return floorBg + "\033[38;5;240m · " + RESET;
 
             case Type::WALL:
-                cout << "\033[97m███\033[0m";
-                break;
+                return string("\033[38;5;240;48;5;250m▒▒▒") + RESET;
 
             case Type::TOKEN:
-                cout << "\033[96m ✦ \033[0m";
-                break;
+                return floorBg + "\033[1;38;5;51m ✦ " + RESET;
 
             case Type::START:
-                cout << "🏁 ";
-                break;
+                return string("\033[1;38;5;46;48;5;22m ⚑ ") + RESET;
 
             case Type::EXIT:
-                cout << "\033[42;97m E \033[0m";
-                break;
+                return string("\033[1;38;5;16;48;5;220m E ") + RESET;
 
             case Type::SAFE_ZONE:
-                cout << "\033[43;31m S \033[0m";
-                break;
+                return string("\033[1;38;5;255;48;5;28m + ") + RESET;
 
             case Type::RISK_ZONE:
-                cout << "\033[41;32m L \033[0m";
-                break;
-
+                return string("\033[1;38;5;226;48;5;124m ! ") + RESET;
         }
+        return "   ";
+    }
+
+    static string renderPlayer()
+    {
+        return "\033[1;38;5;231;48;5;201m P \033[0m";
     }
 };
 
