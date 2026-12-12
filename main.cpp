@@ -10,7 +10,7 @@ using namespace std;
 
 int main()
 {
-    Maps gameMap(10);
+    Maps gameMap(50);
 
     // 1. Outer boundary
     for (int i = 0; i < 10; i++)
