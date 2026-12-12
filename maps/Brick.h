@@ -65,6 +65,13 @@ public:
     {
         return "\033[1;38;5;231;48;5;201m P \033[0m";
     }
+
+    // label = one character (e.g. '2'), bg = 256-color background code
+    static std::string renderEnemy(char label, int bg)
+    {
+        return "\033[1;38;5;231;48;5;" + std::to_string(bg) + "m " +
+               std::string(1, label) + " \033[0m";
+    }
 };
 
 #endif

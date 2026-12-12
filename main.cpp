@@ -321,21 +321,6 @@ Position buildLevel(
     }
 }
 
-// --------------------------------------------------
-// DISPLAY ENEMIES
-// --------------------------------------------------
-
-void printEnemies(const vector<unique_ptr<Enemy>>& enemies)
-{
-    cout << "\nENEMIES:\n";
-
-    for (const auto& enemy : enemies)
-    {
-        cout << "Position: ("
-             << enemy->getX() << ", "
-             << enemy->getY() << ")\n";
-    }
-}
 
 // --------------------------------------------------
 // MAIN
@@ -374,9 +359,7 @@ int main()
              << ": " << levelNames[level]
              << " ======\n";
 
-        gameMap.print(player.getX(), player.getY());
-
-        printEnemies(enemies);
+        gameMap.renderEnemies(player.getX(), player.getY(), enemies);
 
         if (level < LEVEL_COUNT - 1)
             cout << "\nPress Enter for the next level...";

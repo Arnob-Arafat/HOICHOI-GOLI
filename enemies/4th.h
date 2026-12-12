@@ -1,34 +1,26 @@
-
 #ifndef FOURTH_YEAR_H
 #define FOURTH_YEAR_H
 
 #include "Enemy.h"
 #include <cstdlib>
 
+using namespace std;
+
 class FourthYear : public Enemy
 {
 public:
-
     FourthYear(int startX, int startY)
         : Enemy(startX, startY)
     {
     }
 
-    bool detect(
-        const Maps& m,
-        int playerX,
-        int playerY
-    ) const override
+    bool detect(const Maps& m, int playerX, int playerY) const override
     {
-        return std::abs(playerX - x) <= 2 &&
-               std::abs(playerY - y) <= 2;
+        return abs(playerX - x) <= 2 &&
+               abs(playerY - y) <= 2;
     }
 
-    void move(
-        const Maps& m,
-        int playerX,
-        int playerY
-    ) override
+    void move(const Maps& m, int playerX, int playerY) override
     {
         int dx = playerX - x;
         int dy = playerY - y;
@@ -57,6 +49,9 @@ public:
             dx = playerX - x;
         }
     }
+
+    char label() const override { return '4'; }
+    int  color() const override { return 160; }   // red
 };
 
 #endif
