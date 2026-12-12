@@ -13,6 +13,9 @@ enum class Type
     EXIT,
     SAFE_ZONE,
     RISK_ZONE,
+    ENEMY_2ND,
+    ENEMY_3RD,
+    ENEMY_4TH,
 };
 
 class Brick
@@ -37,6 +40,14 @@ public:
 
         switch (type)
         {
+                        case Type::ENEMY_2ND:
+                return string("\033[1;38;5;231;48;5;160m 2 ") + RESET;
+
+            case Type::ENEMY_3RD:
+                return string("\033[1;38;5;231;48;5;93m 3 ") + RESET;
+
+            case Type::ENEMY_4TH:
+                return string("\033[1;38;5;16;48;5;208m 4 ") + RESET;
             case Type::EMPTY:
                 return floorBg + "\033[38;5;240m · " + RESET;
 

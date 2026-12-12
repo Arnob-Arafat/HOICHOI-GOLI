@@ -42,6 +42,17 @@ public:
         return isInside(x, y) ? map[x][y].getBrick() : Type::WALL;
     }
 
+        int countTokens() const
+    {
+        int count = 0;
+
+        for (const auto& row : map)
+            for (const auto& brick : row)
+                if (brick.getBrick() == Type::TOKEN)
+                    count++;
+
+        return count;
+    }
     // Clears the screen and moves the cursor to the top-left.
     static void clearScreen()
     {
