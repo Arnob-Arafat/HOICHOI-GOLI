@@ -75,6 +75,7 @@ class Brick
             case Type::RISK_ZONE:
                 cout << "\033[41;32m L \033[0m";
                 break;
+<<<<<<< HEAD
                  case Type::ENEMY_2ND:
                 cout << "\033[91m 2 \033[0m";
                 break;
@@ -86,6 +87,9 @@ class Brick
             case Type::ENEMY_4TH:
                 cout << "\033[93m 4 \033[0m";
                 break;
+=======
+
+>>>>>>> 9edd61606b30dcc043a553d8afbcbde0ba73039a
         }
     }
 };
